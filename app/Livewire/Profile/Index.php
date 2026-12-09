@@ -32,6 +32,8 @@ class Index extends Component
     #[Validate('required')]
     public string $name;
 
+    public string $locale = 'en';
+
     public string $new_email = '';
 
     public string $email_verification_code = '';
@@ -82,6 +84,7 @@ class Index extends Component
         $this->userId = Auth::id();
         $this->name = Auth::user()->name;
         $this->email = Auth::user()->email;
+        $this->locale = Auth::user()->locale ?? 'en';
 
         $oauthIdentity = Auth::user()->oauthIdentities()->latest('id')->first();
         $this->uses_sso = $oauthIdentity !== null;
@@ -99,11 +102,13 @@ class Index extends Component
         try {
             $this->validate([
                 'name' => 'required',
+                'locale' => 'required|string|in:en,pt-br,pt,es,fr,de,it,ja,zh-cn,zh-tw',
             ]);
             Auth::user()->update([
                 'name' => $this->name,
+                'locale' => $this->locale,
             ]);
-            auditLog('ui.user.profile_updated', $this->auditContext(['changed_fields' => ['name']]));
+            auditLog('ui.user.profile_updated', $this->auditContext(['changed_fields' => ['name', 'locale']]));
 
             $this->dispatch('success', 'Profile updated.');
         } catch (\Throwable $e) {

@@ -134,6 +134,23 @@
                             Change
                         </x-forms.button>
                     </div>
+                    @php
+                        $languages = [
+                            ['value' => 'en', 'label' => 'English'],
+                            ['value' => 'pt-br', 'label' => 'Português (Brasil)'],
+                            ['value' => 'pt', 'label' => 'Português (Portugal)'],
+                            ['value' => 'es', 'label' => 'Español'],
+                            ['value' => 'fr', 'label' => 'Français'],
+                            ['value' => 'de', 'label' => 'Deutsch'],
+                            ['value' => 'it', 'label' => 'Italiano'],
+                            ['value' => 'ja', 'label' => '日本語'],
+                            ['value' => 'zh-cn', 'label' => '中文 (Simplified)'],
+                            ['value' => 'zh-tw', 'label' => '中文 (Traditional)'],
+                        ];
+                    @endphp
+                    <div class="sm:col-span-2">
+                        <x-forms.listbox id="locale" label="Language / Idioma" :options="$languages" />
+                    </div>
                 </div>
              </section>
          </form>
